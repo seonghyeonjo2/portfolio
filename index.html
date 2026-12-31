@@ -426,14 +426,13 @@ footer .wordmark{font-size:25px}
   </section>
   <section class="approach">
     <h2 lang="en">How I Work</h2>
-    <div><h3>대기 DB가 모두 끊기면 쓰기를 멈춰야 할까?</h3>
-    <p>AI 에이전트는 대기 서버가 돌아올 때까지 쓰기를 멈추자고 제안했습니다. 기존 설정과 팀 기준을 대조하게 하고, 다른 AI 에이전트에도 같은 설명을 가져가 데이터가 유실될 수 있는 조건을 다시 확인했습니다. 메타버스에서는 <a href="#replication" aria-haspopup="dialog">주 서버만 남아도 쓰기를 계속</a>하기로 했습니다. 복제 전에 주 서버까지 잃으면 최근 기록이 사라질 수 있습니다.</p></div>
-    <div><h3>테스트 계정의 글에 일반 사용자가 반응했다면?</h3>
-    <p>AI 에이전트는 부하 시험 계정 300개의 활동을 분석에서 제외하자고 했습니다. 저는 그 계정들이 쓴 글에 일반 사용자가 남긴 반응도 확인하도록 했습니다. <a href="#test-data" aria-haspopup="dialog">계정만으로는 걸러지지 않는 이벤트 6건</a>을 찾아 테스트 게시물 5,300개의 ID도 제외 기준에 넣었습니다.</p></div>
-    <div><h3>AI가 참고하는 문서는 지금 코드와 맞을까?</h3>
-    <p>새 세션마다 저장소 전체를 읽는 일을 줄이려고 파일별 안내 문서를 두었습니다. Git 변경분에서 클래스와 함수 시그니처를 추출해 문서와 대조하도록 검사 기준을 정하고, 도구 구현은 AI 에이전트에 맡겼습니다. 소스 305개에 모두 문서를 연결했지만 <a href="#code-map" aria-haspopup="dialog">검사한 286개 중 69개는 코드와 달랐습니다</a>.</p></div>
-    <div><h3>로컬 검사가 끝나면 AI가 어디까지 진행해도 될까?</h3>
-    <p>초안이 필요했던 이슈 6건이 GitHub에 바로 등록된 뒤, 로컬 수정과 외부 반영을 나눠 지시했습니다. CI/CD 작업에서는 AI 에이전트에 양쪽 변경을 보존하며 충돌 5곳을 해결하고 로컬 검사까지 맡겼습니다. <a href="#approval" aria-haspopup="dialog">검사 1,700건이 통과하고 65건은 건너뛴 것을 확인</a>한 뒤 푸시와 PR 조회만 지시했습니다.</p></div>
+    <div><h3>인프라를 설계할 때 운영 비용을 함께 고려합니다</h3>
+    <p>빼빼로데이 메타버스 행사를 준비하며 AWS만 쓸 때와 온프레미스 서버를 함께 쓸 때의 비용을 비교했습니다. 온프레미스 서버 8대를 확보해 EC2 8대와 연결하고, <a href="#campus-cost" aria-haspopup="dialog">예상 AWS 비용을 72.5% 줄였습니다</a>. 이틀간 부트캠프 수강생과 운영진 66명이 행사에 참여했습니다.</p></div>
+    <div><h3>실제 운영 환경을 고려해 고가용성을 설계합니다</h3>
+    <p>워커 한 대를 끈 뒤 Kubernetes가 장애를 감지하기까지 약 53초가 걸렸고, 그사이 내부 추천 요청 58건 중 27건이 실패했습니다.</p>
+    <p>장애 판정 전에도 정상 파드로 요청을 보낼 수 있도록 Cloudflare 터널과 프론트엔드에 Envoy 사이드카를 두고 1초마다 응답 상태를 확인했습니다. 공개 주소로 다시 시험했을 때는 장애 판정 전 <a href="#envoy-test" aria-haspopup="dialog">추천 요청 53건 중 52건에 상품을 반환했습니다</a>.</p></div>
+    <div><h3>AI 에이전트가 참고하는 문서의 신뢰성을 검증합니다</h3>
+    <p>새 세션마다 저장소 전체를 다시 읽는 일을 줄이려고 소스 파일 305개에 각각 안내 문서를 연결했습니다. 코드가 바뀌면 클래스와 함수 시그니처를 문서와 대조하도록 검사 기준을 정하고, 도구 구현은 AI 에이전트에 맡겼습니다. <a href="#code-map" aria-haspopup="dialog">검사한 문서 286개 중 69개에서 코드와 다른 부분을 발견했습니다</a>.</p></div>
   </section>
 </div>
 <section class="wrap projects" id="projects">
@@ -594,21 +593,6 @@ footer .wordmark{font-size:25px}
   </ol>
 </section>
 </main>
-  <dialog class="reading" id="replication" aria-labelledby="replication-title">
-    <div class="reading-head"><h3 id="replication-title">PostgreSQL 복제 대상이 없을 때의 쓰기 정책</h3><button type="button" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></div>
-        <div class="explain"><p>AI 에이전트에 기존 MySQL 구성과 팀 기준을 확인해 달라고 했습니다. PostgreSQL 설정의 주석에는 복제 대상이 없을 때도 쓰기를 허용한다고 적혀 있었지만, 실제 설정을 생성하는 코드에는 그 값이 빠져 있었습니다.</p>
-        <p>AI 에이전트의 설명을 다른 AI 에이전트에도 가져가 쓰기가 멈추는 조건과 최신 기록을 잃는 조건을 다시 확인했습니다. 평소에는 대기 서버 한 대의 저장 확인을 받고, 동기 복제할 서버가 하나도 없을 때는 주 서버만으로 쓰기를 계속하도록 Patroni의 <code>synchronous_mode_strict</code>를 <code>false</code>로 정했습니다.</p>
-        <p>복제가 재개되기 전에 주 서버의 데이터까지 잃으면 그동안 받은 쓰기를 복구하지 못할 수 있습니다. 당시 로컬 시험에서 확인한 범위는 한 WSL 환경에 구성한 3개 노드의 복제와 주 서버 전환·복귀까지입니다.</p></div>
-  </dialog>
-  <dialog class="reading" id="test-data" aria-labelledby="test-data-title">
-    <div class="reading-head"><h3 id="test-data-title">테스트 계정과 게시물을 함께 걸러낸 배치 결과</h3><button type="button" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></div>
-        <div class="explain"><p>이벤트를 발생시킨 사람과 대상 게시물의 작성자는 다를 수 있습니다. 일반 사용자가 테스트 계정의 게시물에 남긴 이벤트 6건은 계정 기준만으로는 분석 대상에 남았습니다.</p>
-        <p>메타버스 이벤트를 정제할 때 부하 시험 계정 300개의 ID와 그 계정이 작성한 게시물 5,300개의 ID를 함께 대조했습니다. 둘 중 하나라도 해당하는 이벤트는 제외하고, 일반 사용자의 다른 활동은 유지했습니다.</p>
-        <table class="evidence-table"><caption>2026.11.10 · 메타버스 첫 정제 배치</caption>
-          <thead><tr><th scope="col">입력</th><th scope="col">의도적 제외</th><th scope="col">저장</th><th scope="col">누락·중복</th></tr></thead>
-          <tbody><tr><th scope="row">55,256행</th><td>52,978행</td><td>2,278행</td><td>각 0건</td></tr></tbody>
-        </table></div>
-  </dialog>
   <dialog class="reading" id="code-map" aria-labelledby="code-map-title">
     <div class="reading-head"><h3 id="code-map-title">AI 에이전트가 읽는 코드의 범위와 문서 검증 방법</h3><button type="button" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></div>
         <div class="explain"><p>새 세션이 최상위 README에서 필요한 기능을 찾고, 해당 기능의 문서와 원본 파일을 읽도록 순서를 정했습니다. 파일 경로, 클래스, 함수 시그니처는 스크립트로 추출하고, 코드가 설명대로 동작하는지는 AI가 검토하도록 역할을 나눴습니다.</p>
@@ -620,14 +604,6 @@ footer .wordmark{font-size:25px}
         <p>첫 분석에서 일부 파일을 해석하지 못했습니다. 이런 경우 호출 목록이 비어 있어도 다른 파일에 영향이 없다고 단정하지 않도록 했습니다. 전체 분석 결과는 기준 커밋이 일치할 때만 재사용합니다.</p>
         <p>12월 20일 저장소에는 인프라 소스·설정 353개와 각 파일의 문서가 연결돼 있습니다. 아래 링크에서 폴더별 목록과 GitOps 배포 코드의 문서 예시를 볼 수 있습니다.</p>
         <a class="note" target="_blank" rel="noopener noreferrer" href="https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM/tree/778af467d2c4186e0107cd7de48e6f39987096e8/infra/docs/infra-routing">소스별 문서 목록<svg><use href="#out"/></svg></a><a class="note" target="_blank" rel="noopener noreferrer" href="https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM/blob/778af467d2c4186e0107cd7de48e6f39987096e8/infra/docs/infra-routing/kubernetes/ci-cd/argocd/gitops_main.py.md">GitOps 배포 코드 문서<svg><use href="#out"/></svg></a></div>
-  </dialog>
-  <dialog class="reading" id="approval" aria-labelledby="approval-title">
-    <div class="reading-head"><h3 id="approval-title">로컬 수정, 원격 푸시, 운영 반영을 나눠 지시한 사례</h3><button type="button" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></div>
-        <div class="explain"><p>여러 AI 에이전트 세션이 같은 저장소에서 작업할 때는 먼저 다른 세션이 수정 중인 파일과 담당 업무를 확인하도록 했습니다. 파일이 겹치면 기존 변경을 보존하고, 작업 범위가 달라질 때는 먼저 알리도록 했습니다.</p>
-        <p>12월 22일 운영 서버에서는 홈 추천의 탐색 옵션이 켜져 있었지만 GitOps 저장소에서는 꺼져 있었습니다. 화면 모드도 각각 <code>auto</code>와 <code>live</code>였습니다. 서버는 유지하고 두 저장소의 설정과 검사 기준을 맞추도록 했습니다. 설정 검사 기준을 <code>web_policy.py</code>에 모으고 로컬 검사 52건을 통과했습니다.</p>
-        <p>12월 27일에는 개발 브랜치 변경을 작업 브랜치에 합치며 CI 검사와 데이터 재생 정책 등 5곳에서 충돌이 났습니다. 양쪽 변경을 보존하는 조건으로 충돌 해결과 로컬 검사를 맡겼습니다. 팀의 공통 검사와 회귀 테스트에서 1,700건이 통과했고 65건은 건너뛰었습니다. 실패는 0건이었습니다.</p>
-        <p>결과를 확인한 뒤 작업 브랜치 푸시와 PR 상태 확인을 별도로 지시했습니다. 당시 PR 병합과 운영 배포는 승인 범위에서 제외했습니다.</p>
-        <a class="note" target="_blank" rel="noopener noreferrer" href="https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM/blob/56f5b943b1221fb29724c11e53aa2b6f980c4c4f/infra/srcs/kubernetes/ci-cd/argocd/web_policy.py">웹 설정 검사 기준<svg><use href="#out"/></svg></a><a class="note" target="_blank" rel="noopener noreferrer" href="https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM/commit/efc10615b38c498a91fe007ffbb73a67486a366f">작업 브랜치의 충돌 해결 기록<svg><use href="#out"/></svg></a></div>
   </dialog>
   <dialog class="reading" id="campus-cost" aria-labelledby="campus-cost-title">
     <div class="reading-head"><h3 id="campus-cost-title">11월 행사 AWS 비용 계산 근거</h3><button type="button" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></div>
